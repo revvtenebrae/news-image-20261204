@@ -86,7 +86,17 @@ def main():
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(SOURCE, os.path.join(out_dir, "entry.png"))
+    dest = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(SOURCE, dest)
+    # Re-read the copy and verify it byte-for-byte, so a partial or
+    # corrupt write is caught here instead of silently shipped.
+    with open(dest, "rb") as f:
+        copied = f.read()
+    if (len(copied) != os.path.getsize(SOURCE)
+            or hashlib.sha256(copied).hexdigest() != EXPECTED_SHA256):
+        print("main.py: copied entry.png failed verification "
+              "(sha256/size mismatch)", file=sys.stderr)
+        return 1
     print("main.py: copied entry.png (%d bytes, %dx%d) to %s"
           % (os.path.getsize(SOURCE), EXPECTED_WIDTH, EXPECTED_HEIGHT,
              out_dir))
