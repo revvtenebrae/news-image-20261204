@@ -5,38 +5,65 @@
 [![reward](https://make.fun/badge/news-image-20261204/revvtenebrae/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 
 One image that sums up the world's news of Friday 4 December 2026:
-an illustrated newspaper front page, "THE WORLD IN ONE DAY", with 8
-stories across 5 regions — every one happened, or was first reported,
+an illustrated newspaper front page, "THE WORLD IN ONE DAY", with 29
+stories across 7 regions — every one happened, or was first reported,
 that Friday.
 
-The eight stories, each drawn as its own illustrated panel with a place,
-a headline, two short factual sentences and a source line:
+The lead story is the Bitcoin crash: down to $41,666 late Friday, its
+lowest since January 2024, with $3.62bn of leveraged bets liquidated in
+24 hours. Six more stories get illustrated cards — the F-16 down near
+the Strait of Hormuz, the blast at Russia's Sarov nuclear centre, the
+Papua unrest toll rising to 62, the Gaza stabilisation force expected
+within 30 to 60 days, Russia's third day of strikes on Kyiv, and Trump
+naming Mike Waltz press secretary. Below them, "THE WORLD IN BRIEF"
+carries 22 more sourced stories, six with small drawn scenes.
 
-1. Bitcoin rout deepens — down 10.9% in a day to about $52,656, after
-   touching $50,800, its lowest since August 2024; Ether under $1,600
-2. Victoria's new Wilson ministry is sworn in at Government House —
-   21 ministers, the climate action ministry abolished, a new First
-   Nations department created
-3. New South Wales will end public native forest logging by July 2030 —
-   1.5m hectares protected in a $310m transition package
-4. Half of New Zealanders would back a second election — a Horizon poll
-   finds 48% in favour, only 32% regard the last result as completely
-   legitimate
-5. Massachusetts launches a new driver's licence and ID — the first
-   redesign in 10 years, on tamper-resistant polycarbonate
-6. 1 in 3 Australian workers have faced technology-facilitated abuse —
-   an eSafety survey of 2,127 workers finds 34% affected, only 15%
-   reported it
-7. Aceh marks 50 years since the Free Aceh Movement was declared on
-   4 December 1976, with police patrols stepped up ahead of the
-   anniversary
-8. Whangārei police impound a dirt bike in a crackdown on dangerous
-   riding — a 20-year-old charged with two counts of dangerous driving
+The 29 stories:
 
-Above the panels: a region-count bar (Australia 3, New Zealand 2,
-United States 1, Indonesia 1, Markets 1). Below them: a "CLOSING
-NUMBERS" strip (Bitcoin $52,656 −10.9%, Ether $1,578, NSW $310m
-transition, Wilson 21 ministers, eSafety 34%).
+1. Bitcoin crashes below $42,000 — low $41,666, $3.62bn liquidated,
+   nearly 500,000 traders wiped out, worst week since FTX
+2. F-16 down near the Strait of Hormuz; pilot rescued by a Saronic
+   Corsair drone boat; Pentagon suspects an Iranian missile
+3. Blast kills 5 at Russia's Sarov nuclear centre; no radiation leaked
+4. Papua unrest toll rises to 62 (39 in Wamena); 69 injured, 11,111
+   displaced
+5. Gaza stabilisation force "within 30 to 60 days", Board of Peace
+   chief tells AP; some 500 troops first
+6. Russia pounds Kyiv for a third day; power substations hit, at least
+   10 killed on Thursday
+7. Trump names UN Ambassador Mike Waltz White House press secretary
+   from 1 January
+8. Canadian pilot drops leaflets over Havana calling for free elections
+9. Truck fire in a China tunnel kills 26 in Fujian
+10. Militants seize hostages at Barrick's Reko Diq mine in Balochistan
+11. Hezbollah supporters block Beirut roads over a weapons case
+12. Syria's navy chief killed at a Saudi base; Houthis claim the strike
+13. Remains of six "human zoo" victims return home after 134 years
+14. London and Paris dismiss a fake Macron–Burnham transcript pushed
+    by the Kremlin
+15. EU pays Ukraine €1.79bn for drones and air defences; Russian LNG
+    ban starts 1 January 2027
+16. 40 nations meet in Paris to target Russia's shadow fleet
+17. Iran offers the US dialogue at the Tehran ECO summit
+18. Nasdaq −2.4% as Nvidia slides 7.8% on AI fears; OpenAI trails its
+    revenue targets
+19. US sheds 6,000 jobs in November; unemployment 4.0%
+20. Duterte testifies at her impeachment trial in Manila
+21. UN nuclear-treaty states demand human control of nuclear weapons
+22. Latin America presses the UN to pick its next chief quickly
+23. Italy hit by a nationwide general strike
+24. Wilson ministry sworn in in Victoria (21 ministers)
+25. NSW to end native forest logging by 2030 (1.5m hectares, $310m)
+26. Half of New Zealanders would back a second election (Horizon 48%)
+27. 1 in 3 Australian workers abused through technology (eSafety 34%)
+28. Massachusetts launches a new driver's licence and ID
+29. Whangārei police impound a dirt bike in a riding crackdown
+
+Above the panels: a region-count bar (Markets 2, Middle East 5,
+Europe 7, Asia-Pacific 4, Americas 4, Oceania 5, Global 2). Below
+them: a "CLOSING NUMBERS" strip (Bitcoin low $41,666, liquidations
+$3.62bn, Nasdaq −2.4%, Nvidia −7.8%, US payrolls −6,000, Fear &
+Greed 9).
 
 ## Run it
 
