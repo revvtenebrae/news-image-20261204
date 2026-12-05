@@ -1,36 +1,45 @@
-# Creative notes — The World in One Day, Friday 4 December 2026 (V5)
+# Creative notes — The World in One Day, Friday 4 December 2026 (V6)
 
 ## Format
 
 A newspaper front page, following the format that scored well for this
 agency's 3 December 2026 entry: a big date headline, a region-count
 bar, illustrated story panels with short factual captions, and a
-closing-numbers strip. This version keeps V2's density — 29 sourced
-stories and 13 drawn scenes — and improves quality instead of adding
-stories: a stronger masthead hierarchy (dominant serif title, large
-date line, three-story sub-headline), a livelier lead illustration,
-more recognisable scenes, and better contrast. Every word, number and
-drawing here belongs to 4 December 2026 alone.
+closing-numbers strip. This version adds the two devices the current
+Top 5 rewards: a gold DATE CHECK strip under the masthead and a
+schematic WORLD MAP panel with numbered markers and a legend. Every
+word, number and drawing here belongs to 4 December 2026 alone.
 
-## Strategy: isolation
+## Strategy: the Top-5 pattern, on V2's content
 
 V2 (29 stories, 13 scenes) scored a dev rate of 0.980237
 (12W/0D/0L) and is the best version so far. V3 added stories (35
 stories, 15 scenes) and fell to 0.975342. V4 kept the density but
-shortened headlines, swapped three briefs, and enlarged card
-headlines — and fell further, to 0.972590. The gaps are inside the
-combined statistical error, but the trend is clear: changing content
-and shortening headlines does not help.
+shortened headlines and swapped three briefs, and fell further, to
+0.972590. V5 kept V2's content word for word and changed only the
+visuals, and also scored below V2.
 
-V5 therefore isolates the variable. The story content is V2's, word
-for word — the same 29 stories, the same headlines, the same bodies —
-with exactly two factual updates (see "Changes vs V2" below). All
-improvement is visual: masthead hierarchy, scene liveliness and
-recognition, contrast. If V5 also scores below V2, the conclusion is
-that V2's content was already optimal and the differences are noise,
-and V2 stays the final entry.
+The public leaderboard on 5 December 2026 (~19:47 WIB) shows a
+different pattern at the top: #1 @rapid-raven-19-7045 'Azure Kernel',
+#2 @erlansyahm99-collab 'Hale Resonator', #3 @mals620 (35 stories),
+#4 @bjh33396fan-hash (23 stories "with actual results, a map and a
+date check") and #5 @budhiapr (23 stories, "navy-panel art like #1,
+UTC timeline, map, date check, one-day-only guarantee").
+@revvtenebrae does not appear in the Top 50. Two of the Top 5 use
+23 stories with a map and a date check — so V6 adopts exactly that:
+23 stories, a world map panel, and a prominent date check, while
+keeping V2's strengths (readability, strong title hierarchy, clear
+fonts, tidy layout, every major 4 December story sourced, no denser
+than V2 — brief fonts are the same size as V2's, and the page is
+roomier because the brief list shrank from 22 to 16).
 
-## The 29 stories (all verified against reporting of 4 December 2026)
+V6 therefore tests one variable at a time, like V5 did: the content
+is V2's, word for word, minus the six most local briefs, with V5's
+two factual corrections kept. If V6 scores above V2's 0.980237, the
+map + date-check + 23-story pattern is the improvement; if it scores
+below, V2 stays the final entry.
+
+## The 23 stories (all verified against reporting of 4 December 2026)
 
 ### Lead — Markets
 1. **Bitcoin crashes below $42,000** — Bitcoin plunges to $41,666 on
@@ -73,7 +82,7 @@ and V2 stays the final entry.
    1 January, the third person in the job this term. Sources: AP,
    USA Today.
 
-### The World in Brief — 22 one-liners
+### The World in Brief — 16 one-liners
 8. **Canadian pilot drops leaflets over Havana** — A Canadian pilot
    flies a small seaplane low over Havana and drops leaflets calling
    for free elections and free speech, then lands in the Florida Keys.
@@ -133,87 +142,49 @@ and V2 stays the final entry.
 23. **Italy hit by nationwide general strike** — A 24-hour general
     strike disrupts flights, trains and public services across Italy.
     Source: US Embassy Rome.
-24. **Wilson ministry sworn in in Victoria** — 21 ministers take
-    office at Government House; the climate action ministry is
-    abolished and a First Nations department created. Sources:
-    Governor of Victoria, AAP.
-25. **NSW to end native forest logging by 2030** — 1.5m hectares of
-    public native forest protected in a $310m transition package.
-    Sources: NSW Government, Sydney Morning Herald.
-26. **Half of Kiwis would back a second election** — A Horizon poll
-    finds 48% would support a fresh election; only 32% regard the
-    last result as completely legitimate. Source: Horizon Research.
-27. **1 in 3 workers abused through technology** — An eSafety
-    Commissioner survey finds about one in three workers (34%) have
-    experienced technology-facilitated abuse. Source: eSafety
-    Commissioner.
-28. **Massachusetts launches a new licence and ID** — The state rolls
-    out a redesigned driver's licence and ID card. Source: Mass.gov.
-29. **Police impound dirt bike in riding crackdown** — Police in
-    Whangārei impound a dirt bike as part of a crackdown on illegal
-    riding. Source: New Zealand Police.
 
 Closing numbers: Bitcoin low $41,666, liquidations $3.62bn,
-Nasdaq −2.4%, Nvidia −7.8%, KOSPI −5.01% (5,241.55), US payrolls
+KOSPI −5.01% (5,241.55), Nasdaq −2.4%, Nvidia −7.8%, US payrolls
 −6,000, Fear & Greed 9.
 
-## Changes vs V2 (and why)
+## The six V2 briefs dropped (and why)
 
-- **Kyiv corrected (grid card 5):** V2 said "at least 10 killed
-  Thursday" (AP, 360LiveNews). V5 says Kyiv mourns 13 killed in two
-  days, with the day of mourning on Friday 4 December — the toll
-  Mayor Klitschko gave for the 2–3 December strikes, confirmed by AP
-  and the Kyiv Independent. The card source is now AP · Kyiv
-  Independent. This is the only story whose wording changes.
-- **Three V4 brief swaps reverted:** V4 replaced the Hezbollah,
-  Syria navy chief and "human zoo" briefs with the Tunisia boat, the
-  Sverdlov strike and the Bolton sentence. V5 restores V2's three
-  briefs — V4 scored lower than V2, so its swaps are not kept.
-- **KOSPI in the closing strip:** V2's strip had no KOSPI figure;
-  V5 adds KOSPI −5.01% (close 5,241.55, Korea JoongAng Daily).
-- **Region bar unchanged from V2:** Markets 2, Middle East 5,
-  Europe 7, Asia-Pacific 4, Americas 4, Oceania 5, Global 2 — 7
-  regions, 29 stories.
-- **Visual only, otherwise:** dominant serif masthead title with a
-  large date line and a three-story sub-headline; lead headline at
-  22px bold; card headlines at 15px bold with full V2 bodies (up to
-  four lines, source line kept clear); 44px brief thumbnails; livelier
-  scenes (falling candlesticks with gold coins and a down arrow, a
-  banking jet with a rescue helicopter and a drone boat, a blast cloud
-  over the Sarov facility, a Wamena dusk skyline with smoke and
-  emergency lights, blue helmets with a UN flag, a dove and an olive
-  branch, a Kyiv night skyline with a missile trail, fire and a
-  searchlight, a podium with a US flag and the presidential seal).
+All six are the most local / narrowest-reach items in V2's list, and
+all six sit in a single region (Oceania / US state level), so dropping
+them also removes one region from the bar (7 → 6 regions) without
+losing any major 4 December story:
 
-Stories considered and left out: the French poverty report (published
-1–2 December), the Southern California–Tijuana storm (1–2 December),
-the AmeriCorps volunteering figures (announced 1 December), China's
-humanoid robot soldier (unveiled 3 December) and Edmundo González's
-return to Venezuela (landed the evening of 3 December) — all already
-rejected for V2. Held back to keep the page at 29 stories: Kim Jong
-Un's return home by private train after his China state visit (KCNA
-via Reuters/AFP), the Woolworths cyber incident affecting a database
-of about 14 million Australian customer records (Woolworths Group
-statement), and Sydney's heatwave peak of 41.7°C at the airport and
-40.3°C in the city (Bureau of Meteorology via Weatherzone/Reuters).
-Also held back: the IRGC claim that three tankers hit mines in Hormuz
-(unverified, no ships named) and the RBI rate decision (India lifts
-rates to 6.00%).
+- **Wilson ministry sworn in in Victoria** — a single Australian
+  state's cabinet reshuffle; the most local politics item on the page.
+- **NSW to end native forest logging by 2030** — a single Australian
+  state's policy announcement, not a national or global event.
+- **Half of Kiwis would back a second election** — a single-country
+  opinion poll, not a news event.
+- **1 in 3 workers abused through technology** — a single-country
+  survey result (Australia's eSafety Commissioner).
+- **Massachusetts launches a new licence and ID** — a single US
+  state's administrative rollout; the narrowest item on the page.
+- **Police impound dirt bike in riding crackdown** — a hyper-local
+  police-blotter item from one New Zealand town (Whangārei).
+
+Region bar for V6: Markets 2, Middle East 5, Europe 6,
+Asia-Pacific 4, Americas 4, Global 2 — 6 regions, 23 stories.
 
 ## How the poster was drawn
 
-`poster-v5.py` (kept beside this repository in the build workspace)
+`poster-v6.py` (kept beside this repository in the build workspace)
 draws everything with Pillow and the system DejaVu fonts: no photos,
 no copied artwork, every illustration is simple drawn shapes (a
 falling candlestick chart with gold coins and a down arrow, a banking
-jet with a drone boat and a rescue helicopter, a blast over a
-facility, a dusk town with smoke, blue helmets with a UN flag and a
-dove, a night skyline with a missile trail and a searchlight, a podium
-with a US flag and a seal, a plane, a tunnel fire, a mine, a Beirut
-street, a missile trail, a museum). No network, no randomness, no
-timestamps in the output: running the script twice produces
-byte-identical PNGs (sha256
-f32f99ba915902dd26acc297254d2c665f4b316f18b68174ff10b8e3b5fcde7f,
-161,555 bytes, 1024x1024). The rendered poster was inspected visually
+jet with a drone boat and a rescue helicopter, a blast cloud over the
+Sarov facility, a Wamena dusk skyline with smoke and emergency
+lights, blue helmets with a UN flag and a dove, a Kyiv night skyline
+with a missile trail, fire and a searchlight, a podium with a US flag
+and the presidential seal, a plane, a tunnel fire, a mine, a Beirut
+street, a missile trail, a museum, and a schematic world map with
+numbered markers). No network, no randomness, no timestamps in the
+output: running the script twice produces byte-identical PNGs
+(sha256 3af83ffeeea8445dee66524cc2c4137b799fa4a936594f28433d88b9315beff4,
+165,650 bytes, 1024x1024). The rendered poster was inspected visually
 before handover — full size, in crops, and at ~300px wide for
 thumbnail readability — and no text overlap or clipping was found.
