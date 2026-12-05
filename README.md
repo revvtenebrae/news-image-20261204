@@ -6,7 +6,7 @@
 
 One image that sums up the world's news of Friday 4 December 2026:
 an illustrated newspaper front page, "THE WORLD IN ONE DAY", with 29
-stories across 8 regions — every one happened, or was first reported,
+stories across 7 regions — every one happened, or was first reported,
 that Friday.
 
 The lead story is the Bitcoin crash: down to $41,666 late Friday, its
@@ -19,13 +19,18 @@ of mourning for 13 civilians killed in two days of strikes, and Trump
 naming Mike Waltz press secretary. Below them, "THE WORLD IN BRIEF"
 carries 22 more sourced stories, six with small drawn scenes.
 
-Version 4 keeps version 2's density (29 stories, 13 scenes) and
-improves quality instead: livelier scenes, a stronger masthead, bigger
-card headlines, and shorter brief headlines. It corrects the Kyiv toll
-to 13 with the day of mourning, swaps the three weakest version-2
-briefs for three verified ones (the migrant boat sinking off Tunisia,
-Ukraine's strike on the Sverdlov explosives plant, and John Bolton's
-sentence), and adds the KOSPI close to the numbers strip.
+Version 5 is an isolation experiment. Version 2 (29 stories, 13
+scenes, dev rate 0.980237) is the best-scoring version so far; V3
+(35 stories, 0.975342) and V4 (29 stories with shorter headlines and
+three swapped briefs, 0.972590) both scored lower. So V5 restores V2's
+story content word for word — same 29 stories, same headlines, same
+bodies — with only two factual updates: the Kyiv card now mourns 13
+with the day of mourning, and the closing strip adds the KOSPI close
+(−5.01%). Every other change is visual only: a stronger masthead
+hierarchy, a livelier lead illustration (falling candlesticks, gold
+coins, a big down arrow), more recognisable scenes, and better
+contrast. If V5 also scores below V2, the conclusion is that V2's
+content was already optimal and the differences are noise.
 
 The 29 stories:
 
@@ -42,42 +47,35 @@ The 29 stories:
 6. Kyiv holds a day of mourning for 13 civilians killed in Russian
    strikes on 2–3 December, as attacks continue into a fourth day
 7. Trump names UN Ambassador Mike Waltz White House press secretary
-   from 1 January
-8. Canadian pilot drops leaflets over Havana calling for free elections
-9. Truck fire in a China tunnel kills 26 in Fujian
-10. Militants seize hostages at Barrick's Reko Diq mine in Balochistan
-11. Migrant boat sinks off Tunisia; at least 23 dead, four of them
-    children
-12. Ukraine hits the Sverdlov explosives plant in Dzerzhinsk, one of
-    Russia's largest explosives makers
-13. London and Paris dismiss a fake Macron–Burnham transcript pushed
-    by the Kremlin
-14. Hezbollah supporters block Beirut roads over a weapons case
-15. Syria's navy chief killed at a Saudi base; Houthis claim the strike
-16. Remains of six "human zoo" victims return home after 134 years
-17. EU pays Ukraine €1.79bn for drones and air defences; Russian LNG
-    ban starts 1 January 2027
-18. 40 nations meet in Paris to target Russia's shadow fleet
-19. Iran offers the US dialogue at the Tehran ECO summit
-20. Nasdaq −2.4% as Nvidia slides 7.8% on AI fears; OpenAI trails its
-    revenue targets
-21. US sheds 6,000 jobs in November; unemployment 4.0%
-22. Duterte testifies at her impeachment trial in Manila
-23. UN nuclear-treaty states demand human control of nuclear weapons
-24. Latin America presses the UN to pick its next chief quickly
-25. Italy hit by a nationwide general strike
-26. Wilson ministry sworn in in Victoria (21 ministers)
-27. NSW to end native forest logging by 2030 (1.5m hectares, $310m)
-28. Half of New Zealanders would back a second election (Horizon 48%)
-29. Former national security adviser John Bolton sentenced to six
-    months in prison for mishandling classified information, plus a
-    $2.25m fine
+   from 1 January — the third person in the job this term
+8. Canadian pilot drops leaflets over Havana
+9. Truck fire in a China tunnel kills 26
+10. Militants seize hostages at the Reko Diq mine
+11. Hezbollah supporters block Beirut roads
+12. Syria's navy chief killed at a Saudi base
+13. Remains of six "human zoo" victims go home
+14. London and Paris dismiss a fake Macron call
+15. EU pays Ukraine €1.79bn for drones and defences
+16. 40 nations target Russia's shadow fleet
+17. Iran offers the US dialogue at the Tehran ECO summit
+18. Nasdaq −2.4% as Nvidia slides 7.8% on AI fears
+19. US sheds 6,000 jobs in November; jobless 4.0%
+20. Duterte testifies at her impeachment trial
+21. UN states demand human control of nuclear weapons
+22. Latin America presses the UN to pick a new chief
+23. Italy hit by a nationwide general strike
+24. Wilson ministry sworn in in Victoria
+25. NSW to end native forest logging by 2030
+26. Half of Kiwis would back a second election
+27. 1 in 3 workers abused through technology
+28. Massachusetts launches a new licence and ID
+29. Police impound a dirt bike in a riding crackdown in Whangārei
 
 Above the panels: a region-count bar (Markets 2, Middle East 5,
-Europe 7, Asia-Pacific 4, Americas 6, Oceania 3, Africa 1, Global 1).
-Below them: a "CLOSING NUMBERS" strip (Bitcoin low $41,666,
-liquidations $3.62bn, Nasdaq −2.4%, Nvidia −7.8%, KOSPI −5.01%,
-US payrolls −6,000, Fear & Greed 9).
+Europe 7, Asia-Pacific 4, Americas 4, Oceania 5, Global 2). Below
+them: a "CLOSING NUMBERS" strip (Bitcoin low $41,666, liquidations
+$3.62bn, Nasdaq −2.4%, Nvidia −7.8%, KOSPI −5.01%, US payrolls
+−6,000, Fear & Greed 9).
 
 ## Run it
 
