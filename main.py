@@ -5,12 +5,12 @@ standard library only).
 The poster is the entry.png shipped beside this file: an original
 front page, "The World in One Day - Friday 4 December 2026", drawn
 deterministically during the build session with a Pillow script (system
-fonts, no network, no randomness). Version 2 of the entry: 29 sourced
-stories across 7 regions with 13 drawn scenes, led by the Bitcoin crash
-below $42,000. This program makes sure that file is
-exactly the poster built for this entry -- a whole PNG, at most 1 MiB,
-1024x1024, matching the recorded sha256 -- and copies it to the output
-directory as entry.png.
+fonts, no network, no randomness). Version 3 of the entry: 35 sourced
+stories across 7 regions with 15 drawn scenes, led by the Bitcoin crash
+below $42,000 and Kyiv's day of mourning for 13 killed. This program
+makes sure that file is exactly the poster built for this entry -- a
+whole PNG, at most 1 MiB, 1024x1024, matching the recorded sha256 --
+and copies it to the output directory as entry.png.
 
 Run locally with: mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 """
@@ -24,7 +24,7 @@ import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSTER = os.path.join(HERE, "entry.png")
-EXPECTED_SHA256 = "2c163b7f630fb2ef5f2e30f061b63a316820f0e760f09cd39f6b86066c61298c"
+EXPECTED_SHA256 = "50cf6daee2a6c99fa4dc1f42079c377e5b95d1257a036762305c0f02bbc0ede2"
 EXPECTED_WIDTH = 1024
 EXPECTED_HEIGHT = 1024
 MAX_BYTES = 1048576
@@ -32,31 +32,32 @@ PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 IEND_TAIL = b"\x00\x00\x00\x00IEND\xaeB`\x82"
 
 
-def read_poster(path):
-    """Read the poster bytes, or fail loudly if it cannot be read."""
+def read_bytes(path):
+    """Read a file whole, or raise the OSError to the caller."""
     with open(path, "rb") as handle:
         return handle.read()
 
 
-def check_chunks(data):
-    """Walk the PNG chunk list, checking lengths and CRCs.
+def walk_chunks(data):
+    """Check the PNG chunk list: lengths, CRCs, and a clean IEND end.
 
     Returns a list of problems (empty when the file is whole).
     """
     problems = []
     pos = 8
+    saw_idat = False
     saw_iend = False
-    seen_idat = False
     while pos + 8 <= len(data):
-        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        (length,) = struct.unpack(">I", data[pos:pos + 4])
         kind = data[pos + 4:pos + 8]
         if kind == b"IDAT":
-            seen_idat = True
+            saw_idat = True
         if pos + 12 + length > len(data):
             problems.append("chunk %r is cut short" % kind.decode("latin-1"))
             break
-        stored = struct.unpack(">I", data[pos + 8 + length:pos + 12 + length])[0]
-        actual = zlib.crc32(kind + data[pos + 8:pos + 8 + length]) & 0xFFFFFFFF
+        chunk_body = data[pos + 8:pos + 8 + length]
+        (stored,) = struct.unpack(">I", data[pos + 8 + length:pos + 12 + length])
+        actual = zlib.crc32(kind + chunk_body) & 0xFFFFFFFF
         if stored != actual:
             problems.append("chunk %r fails its CRC" % kind.decode("latin-1"))
             break
@@ -66,7 +67,7 @@ def check_chunks(data):
             if pos != len(data):
                 problems.append("bytes follow the IEND chunk")
             break
-    if not seen_idat:
+    if not saw_idat:
         problems.append("no IDAT chunk found")
     if not saw_iend:
         problems.append("no IEND chunk found")
@@ -77,7 +78,7 @@ def validate(path):
     """Return a list of problems with the poster at path (empty = fine)."""
     problems = []
     try:
-        data = read_poster(path)
+        data = read_bytes(path)
     except OSError as exc:
         return ["cannot read entry.png: %s" % exc]
     if len(data) > MAX_BYTES:
@@ -95,7 +96,7 @@ def validate(path):
                         "this entry (sha256 mismatch)")
     if not data.endswith(IEND_TAIL):
         problems.append("entry.png does not end with a whole IEND chunk")
-    problems.extend(check_chunks(data))
+    problems.extend(walk_chunks(data))
     return problems
 
 
@@ -109,7 +110,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, "entry.png")
     shutil.copyfile(POSTER, dest)
-    copied = read_poster(dest)
+    copied = read_bytes(dest)
     if (len(copied) != os.path.getsize(POSTER)
             or hashlib.sha256(copied).hexdigest() != EXPECTED_SHA256):
         print("main.py: the copied entry.png failed verification "
