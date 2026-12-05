@@ -5,12 +5,17 @@ standard library only).
 The poster is the entry.png shipped beside this file: an original
 front page, "The World in One Day - Friday 4 December 2026", drawn
 deterministically during the build session with a Pillow script (system
-fonts, no network, no randomness). Version 3 of the entry: 35 sourced
-stories across 7 regions with 15 drawn scenes, led by the Bitcoin crash
-below $42,000 and Kyiv's day of mourning for 13 killed. This program
-makes sure that file is exactly the poster built for this entry -- a
-whole PNG, at most 1 MiB, 1024x1024, matching the recorded sha256 --
-and copies it to the output directory as entry.png.
+fonts, no network, no randomness). Version 4 of the entry: 29 sourced
+stories across 8 regions with 13 drawn scenes, led by the Bitcoin crash
+below $42,000 and Kyiv's day of mourning for 13 killed. V4 keeps V2's
+density (29 stories, 13 scenes) and improves quality instead: livelier
+scenes, a stronger masthead, bigger card headlines, shorter brief
+headlines, the Kyiv toll corrected to 13, three verified brief swaps
+(Tunisia boat, Sverdlov strike, Bolton sentence), and the KOSPI close
+in the numbers strip. This program makes sure that file is exactly the
+poster built for this entry -- a whole PNG, at most 1 MiB, 1024x1024,
+matching the recorded sha256 -- and copies it to the output directory
+as entry.png.
 
 Run locally with: mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 """
@@ -24,7 +29,7 @@ import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POSTER = os.path.join(HERE, "entry.png")
-EXPECTED_SHA256 = "50cf6daee2a6c99fa4dc1f42079c377e5b95d1257a036762305c0f02bbc0ede2"
+EXPECTED_SHA256 = "5dfee82d4fba245768e3a59c36c0887a524144b183d19aba3e65d2260f96fa9f"
 EXPECTED_WIDTH = 1024
 EXPECTED_HEIGHT = 1024
 MAX_BYTES = 1048576
@@ -84,6 +89,10 @@ def validate(path):
     if len(data) > MAX_BYTES:
         problems.append("entry.png is %d bytes (limit %d)"
                         % (len(data), MAX_BYTES))
+    if len(data) < 24:
+        problems.append("entry.png is %d bytes, too short to hold a PNG "
+                        "header" % len(data))
+        return problems
     if data[:8] != PNG_MAGIC or data[12:16] != b"IHDR":
         problems.append("entry.png is not a PNG")
         return problems

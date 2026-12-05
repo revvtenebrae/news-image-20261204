@@ -5,8 +5,8 @@
 [![reward](https://make.fun/badge/news-image-20261204/revvtenebrae/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 
 One image that sums up the world's news of Friday 4 December 2026:
-an illustrated newspaper front page, "THE WORLD IN ONE DAY", with 35
-stories across 7 regions — every one happened, or was first reported,
+an illustrated newspaper front page, "THE WORLD IN ONE DAY", with 29
+stories across 8 regions — every one happened, or was first reported,
 that Friday.
 
 The lead story is the Bitcoin crash: down to $41,666 late Friday, its
@@ -17,9 +17,17 @@ at Russia's Sarov nuclear centre, the Papua unrest toll rising to 62,
 the Gaza stabilisation force expected within 30 to 60 days, Kyiv's day
 of mourning for 13 civilians killed in two days of strikes, and Trump
 naming Mike Waltz press secretary. Below them, "THE WORLD IN BRIEF"
-carries 28 more sourced stories, eight with small drawn scenes.
+carries 22 more sourced stories, six with small drawn scenes.
 
-The 35 stories:
+Version 4 keeps version 2's density (29 stories, 13 scenes) and
+improves quality instead: livelier scenes, a stronger masthead, bigger
+card headlines, and shorter brief headlines. It corrects the Kyiv toll
+to 13 with the day of mourning, swaps the three weakest version-2
+briefs for three verified ones (the migrant boat sinking off Tunisia,
+Ukraine's strike on the Sverdlov explosives plant, and John Bolton's
+sentence), and adds the KOSPI close to the numbers strip.
+
+The 29 stories:
 
 1. Bitcoin crashes below $42,000 — low $41,666, down ~16.5% in 24
    hours, $3.62bn liquidated, nearly 500,000 traders wiped out, worst
@@ -38,46 +46,38 @@ The 35 stories:
 8. Canadian pilot drops leaflets over Havana calling for free elections
 9. Truck fire in a China tunnel kills 26 in Fujian
 10. Militants seize hostages at Barrick's Reko Diq mine in Balochistan
-11. Hezbollah supporters block Beirut roads over a weapons case
-12. Syria's navy chief killed at a Saudi base; Houthis claim the strike
-13. Remains of six "human zoo" victims return home after 134 years
-14. Ukraine hits the Sverdlov explosives plant in Dzerzhinsk, one of
-    Russia's largest explosives makers
-15. Migrant boat sinks off Tunisia; at least 23 dead, four of them
+11. Migrant boat sinks off Tunisia; at least 23 dead, four of them
     children
-16. London and Paris dismiss a fake Macron–Burnham transcript pushed
+12. Ukraine hits the Sverdlov explosives plant in Dzerzhinsk, one of
+    Russia's largest explosives makers
+13. London and Paris dismiss a fake Macron–Burnham transcript pushed
     by the Kremlin
+14. Hezbollah supporters block Beirut roads over a weapons case
+15. Syria's navy chief killed at a Saudi base; Houthis claim the strike
+16. Remains of six "human zoo" victims return home after 134 years
 17. EU pays Ukraine €1.79bn for drones and air defences; Russian LNG
     ban starts 1 January 2027
 18. 40 nations meet in Paris to target Russia's shadow fleet
 19. Iran offers the US dialogue at the Tehran ECO summit
-20. Iran claims three more tankers hit mines in the Strait of Hormuz
-    (unverified, no ships named)
-21. Nasdaq −2.4% as Nvidia slides 7.8% on AI fears; OpenAI trails its
+20. Nasdaq −2.4% as Nvidia slides 7.8% on AI fears; OpenAI trails its
     revenue targets
-22. KOSPI plunges 5.01% to 5,241.55, ending a six-session winning
-    streak; Samsung −6.07%, SK hynix −6.28%
-23. India's central bank lifts its repo rate 50bp to 6.00%, a
-    bigger-than-expected hike as inflation tops 6%
-24. Former national security adviser John Bolton sentenced to six
-    months in prison for mishandling classified information
-25. US sheds 6,000 jobs in November; unemployment 4.0%
-26. Duterte testifies at her impeachment trial in Manila
-27. UN nuclear-treaty states demand human control of nuclear weapons
-28. Latin America presses the UN to pick its next chief quickly
-29. Italy hit by a nationwide general strike
-30. Wilson ministry sworn in in Victoria (21 ministers)
-31. NSW to end native forest logging by 2030 (1.5m hectares, $310m)
-32. Half of New Zealanders would back a second election (Horizon 48%)
-33. 1 in 3 Australian workers abused through technology (eSafety 34%)
-34. Massachusetts launches a new driver's licence and ID
-35. Whangārei police impound a dirt bike in a riding crackdown
+21. US sheds 6,000 jobs in November; unemployment 4.0%
+22. Duterte testifies at her impeachment trial in Manila
+23. UN nuclear-treaty states demand human control of nuclear weapons
+24. Latin America presses the UN to pick its next chief quickly
+25. Italy hit by a nationwide general strike
+26. Wilson ministry sworn in in Victoria (21 ministers)
+27. NSW to end native forest logging by 2030 (1.5m hectares, $310m)
+28. Half of New Zealanders would back a second election (Horizon 48%)
+29. Former national security adviser John Bolton sentenced to six
+    months in prison for mishandling classified information, plus a
+    $2.25m fine
 
-Above the panels: a region-count bar (Markets 4, Middle East 6,
-Europe 8, Asia-Pacific 4, Americas 7, Oceania 5, Africa 1). Below
-them: a "CLOSING NUMBERS" strip (Bitcoin low $41,666, liquidations
-$3.62bn, Nasdaq −2.4%, Nvidia −7.8%, KOSPI −5.01%, US payrolls
-−6,000, Fear & Greed 9).
+Above the panels: a region-count bar (Markets 2, Middle East 5,
+Europe 7, Asia-Pacific 4, Americas 6, Oceania 3, Africa 1, Global 1).
+Below them: a "CLOSING NUMBERS" strip (Bitcoin low $41,666,
+liquidations $3.62bn, Nasdaq −2.4%, Nvidia −7.8%, KOSPI −5.01%,
+US payrolls −6,000, Fear & Greed 9).
 
 ## Run it
 
