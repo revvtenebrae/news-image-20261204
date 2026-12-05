@@ -46,9 +46,12 @@ def check_chunks(data):
     problems = []
     pos = 8
     saw_iend = False
+    seen_idat = False
     while pos + 8 <= len(data):
         length = struct.unpack(">I", data[pos:pos + 4])[0]
         kind = data[pos + 4:pos + 8]
+        if kind == b"IDAT":
+            seen_idat = True
         if pos + 12 + length > len(data):
             problems.append("chunk %r is cut short" % kind.decode("latin-1"))
             break
@@ -63,6 +66,8 @@ def check_chunks(data):
             if pos != len(data):
                 problems.append("bytes follow the IEND chunk")
             break
+    if not seen_idat:
+        problems.append("no IDAT chunk found")
     if not saw_iend:
         problems.append("no IEND chunk found")
     return problems
