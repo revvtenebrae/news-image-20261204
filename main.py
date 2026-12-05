@@ -43,6 +43,62 @@ def read_bytes(path):
         return handle.read()
 
 
+def crc_of(kind, body):
+    """CRC-32 over a chunk type plus its body, as stored in the file."""
+    return zlib.crc32(kind + body) & 0xFFFFFFFF
+
+
+def chunk_table(data):
+    """Walk the PNG chunk list and collect one row per chunk.
+
+    Each row is (kind, offset, length, crc_ok). The walk stops after
+    IEND or at the first truncated chunk, so a damaged file yields a
+    short table instead of raising.
+    """
+    rows = []
+    pos = 8
+    while pos + 8 <= len(data):
+        (length,) = struct.unpack(">I", data[pos:pos + 4])
+        kind = data[pos + 4:pos + 8]
+        if pos + 12 + length > len(data):
+            rows.append((kind.decode("latin-1"), pos, length, False))
+            break
+        body = data[pos + 8:pos + 8 + length]
+        (stored,) = struct.unpack(">I", data[pos + 8 + length:pos + 12 + length])
+        rows.append((kind.decode("latin-1"), pos, length,
+                     stored == crc_of(kind, body)))
+        pos += 12 + length
+        if kind == b"IEND":
+            break
+    return rows
+
+
+def check_png_size(data):
+    """Return a problem string when the file breaks the 1 MiB cap."""
+    if len(data) > MAX_BYTES:
+        return ("entry.png is %d bytes, over the %d byte limit"
+                % (len(data), MAX_BYTES))
+    return None
+
+
+def check_dimensions(data):
+    """Return a problem string unless the IHDR size is exactly 1024x1024."""
+    width, height = struct.unpack(">II", data[16:24])
+    if (width, height) != (EXPECTED_WIDTH, EXPECTED_HEIGHT):
+        return ("entry.png is %dx%d, expected %dx%d"
+                % (width, height, EXPECTED_WIDTH, EXPECTED_HEIGHT))
+    return None
+
+
+def format_chunk_table(rows):
+    """Render the chunk table as one compact summary line."""
+    parts = []
+    for kind, offset, length, crc_ok in rows:
+        mark = "ok" if crc_ok else "BAD-CRC"
+        parts.append("%s@%d:%d[%s]" % (kind, offset, length, mark))
+    return ", ".join(parts)
+
+
 def walk_chunks(data):
     """Check the PNG chunk list: lengths, CRCs, and a clean IEND end.
 
@@ -86,9 +142,9 @@ def validate(path):
         data = read_bytes(path)
     except OSError as exc:
         return ["cannot read entry.png: %s" % exc]
-    if len(data) > MAX_BYTES:
-        problems.append("entry.png is %d bytes (limit %d)"
-                        % (len(data), MAX_BYTES))
+    size_problem = check_png_size(data)
+    if size_problem is not None:
+        problems.append(size_problem)
     if len(data) < 24:
         problems.append("entry.png is %d bytes, too short to hold a PNG "
                         "header" % len(data))
@@ -96,16 +152,21 @@ def validate(path):
     if data[:8] != PNG_MAGIC or data[12:16] != b"IHDR":
         problems.append("entry.png is not a PNG")
         return problems
-    width, height = struct.unpack(">II", data[16:24])
-    if (width, height) != (EXPECTED_WIDTH, EXPECTED_HEIGHT):
-        problems.append("entry.png is %dx%d (expected %dx%d)"
-                        % (width, height, EXPECTED_WIDTH, EXPECTED_HEIGHT))
+    dimension_problem = check_dimensions(data)
+    if dimension_problem is not None:
+        problems.append(dimension_problem)
     if hashlib.sha256(data).hexdigest() != EXPECTED_SHA256:
         problems.append("entry.png bytes differ from the poster built for "
                         "this entry (sha256 mismatch)")
     if not data.endswith(IEND_TAIL):
         problems.append("entry.png does not end with a whole IEND chunk")
     problems.extend(walk_chunks(data))
+    table = chunk_table(data)
+    if not table:
+        problems.append("no PNG chunks found")
+    bad = [row for row in table if not row[3]]
+    if bad:
+        problems.append("%d chunk(s) fail their CRC" % len(bad))
     return problems
 
 
@@ -128,6 +189,9 @@ def main():
     print("main.py: copied entry.png (%d bytes, %dx%d) to %s"
           % (os.path.getsize(POSTER), EXPECTED_WIDTH, EXPECTED_HEIGHT,
              out_dir))
+    table = chunk_table(read_bytes(POSTER))
+    print("main.py: PNG chunks (%d): %s"
+          % (len(table), format_chunk_table(table)))
     return 0
 
 
