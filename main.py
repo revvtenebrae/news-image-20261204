@@ -5,7 +5,9 @@ standard library only).
 The poster is the entry.png shipped beside this file: an original
 front page, "The World in One Day - Friday 4 December 2026", drawn
 deterministically during the build session with a Pillow script (system
-fonts, no network, no randomness). This program makes sure that file is
+fonts, no network, no randomness). Version 2 of the entry: 29 sourced
+stories across 7 regions with 13 drawn scenes, led by the Bitcoin crash
+below $42,000. This program makes sure that file is
 exactly the poster built for this entry -- a whole PNG, at most 1 MiB,
 1024x1024, matching the recorded sha256 -- and copies it to the output
 directory as entry.png.
